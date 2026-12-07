@@ -245,6 +245,20 @@
     if (fresh) freshTimer = setTimeout(() => state && updateButton(), FRESH - (Date.now() - u.result.at) + 50);
   }
   $('head-update').addEventListener('click', () => act(state?.update?.available ? 'install_update' : 'update'));
+  // The panel's language (i18n.js): the button shows the language a press switches to. The sidecar keeps the choice
+  // (uiLang) and also answers in that language; the panel switches at once, before the new state comes back.
+  const langB = $('head-lang');
+  const I18N = window.JarvisI18n;
+  const showLang = () => {
+    const es = I18N?.lang === 'es';
+    langB.textContent = es ? 'EN' : 'ES';
+    const label = es ? 'Switch to English' : 'Switch to Spanish';
+    langB.setAttribute('aria-label', label); langB.title = label;
+  };
+  if (I18N) {
+    showLang();
+    langB.addEventListener('click', () => { const next = I18N.lang === 'es' ? 'en' : 'es'; I18N.setLang(next); showLang(); act(`uilang:${next}`); });
+  } else langB.hidden = true;
   // Quit asks first: the first press turns it into Confirm for 4 s, the second quits.
   const quitB = $('head-quit');
   let quitTimer = 0;
@@ -1306,6 +1320,7 @@
   window.__panel = (m) => {
     if (m.kind === 'state') {
       const first = !state; state = m.state;
+      if (I18N && (m.state.uiLang === 'es' || m.state.uiLang === 'en')) { I18N.setLang(m.state.uiLang); showLang(); }
       if (ui.arm && !document.querySelector(`[data-k="${CSS.escape(ui.arm)}"]`)) ui.arm = null;
       render(null, first);
       if (m.state.tab) show(m.state.tab, true); // opened for a reason (asked with nothing signed in: the Model page)
@@ -1449,6 +1464,7 @@
         s.secondBrain = { saved: { ...sbm.form }, using: { ...sbm.form }, missing: false, found: ['raw', 'context (wiki)', 'projects', 'skills'] };
         setTimeout(() => window.__panel({ kind: 'state', state: s }), 120);
       }
+      if (id.startsWith('uilang:')) { s.uiLang = id.slice(7); setTimeout(() => window.__panel({ kind: 'state', state: s }), 120); }
       if (id === 'lite') { s.lite = !s.lite; setTimeout(() => window.__panel({ kind: 'state', state: s }), 120); }
       if (id === 'hybrid') { s.hybrid.on = !s.hybrid.on; setTimeout(() => window.__panel({ kind: 'state', state: s }), 120); }
       if (id === 'backups') { s.fallbacks.on = !s.fallbacks.on; setTimeout(() => window.__panel({ kind: 'state', state: s }), 120); }
