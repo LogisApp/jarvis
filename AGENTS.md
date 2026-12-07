@@ -59,6 +59,10 @@ curl installers`. Types: ✨ feat · 🐛 fix · 🔧 chore · ♻️ refactor �
   When GitHub's release links fail, the updater falls back to the copy on the `updates` branch, which
   `.github/workflows/update-feed.yml` writes whenever a release is published; downloads go through the API.
 
+- Interface language (English or Spanish, the EN/ES button in the panel's header): English stays the source text.
+  The panel's Spanish is a dictionary in `showcase/panel/i18n.js`, applied as the page renders; the tray menu and
+  the line that sets the answers' language are in `showcase/tauri/sidecar/lang.mjs` (tested in `test/lang.test.mjs`).
+  New panel text shows in English until its Spanish is added there.
 - CI lives in `.github/workflows/ci.yml` and must stay green.
 - Never commit with `--no-verify`.
 - Never commit experiments (prototypes, test pages, design tools). They stay local and are listed in `.git/info/exclude`; check `git status` before every commit.

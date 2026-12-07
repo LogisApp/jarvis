@@ -94,6 +94,9 @@ html, body { height: 100%; background: transparent; }
 .by { margin: 2px 0 0; font-size: var(--t-small); line-height: 1.35; color: var(--ink-3); }
 /* Quit, top right: asks first (the .arm Confirm, like Forget). */
 .head-quit { flex: none; margin-inline-start: auto; font-size: var(--t-small); }
+/* The language button sits just before Quit, at the end of the row. */
+#head-lang { flex: none; margin-inline-start: auto; }
+#head-lang + .head-quit { margin-inline-start: 10px; }
 
 /* ---------- look tiles: each look, live ---------- */
 .looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
